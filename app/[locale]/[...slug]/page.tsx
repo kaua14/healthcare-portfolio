@@ -3,6 +3,8 @@ import ProjectStoryPage from "../../projects/nip-response/ProjectStoryPage";
 import { projectSlugs as nipProjectSlugs } from "../../projects/nip-response/routes";
 import ContractAutomationPage from "../../projects/contract-automation/ContractAutomationPage";
 import { projectSlugs as contractProjectSlugs } from "../../projects/contract-automation/routes";
+import NetworkExpansionPage from "../../projects/network-expansion/NetworkExpansionPage";
+import { projectSlugs as networkProjectSlugs } from "../../projects/network-expansion/routes";
 import type { Locale } from "../../global/content";
 
 export default async function LocalizedProjectPage({
@@ -19,6 +21,7 @@ export default async function LocalizedProjectPage({
 
   if (matches(nipProjectSlugs[locale])) return <ProjectStoryPage locale={locale} />;
   if (matches(contractProjectSlugs[locale])) return <ContractAutomationPage locale={locale} />;
+  if (matches(networkProjectSlugs[locale])) return <NetworkExpansionPage locale={locale} />;
 
   notFound();
 }

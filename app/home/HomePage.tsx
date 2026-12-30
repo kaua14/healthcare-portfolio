@@ -10,12 +10,15 @@ import { projectSlugs as nipProjectSlugs } from "../projects/nip-response/routes
 import contractImage from "../projects/contract-automation/workflow.webp";
 import { contractContent } from "../projects/contract-automation/content";
 import { projectSlugs as contractProjectSlugs } from "../projects/contract-automation/routes";
+import networkImage from "../projects/network-expansion/network-code-blue.png";
+import { networkExpansionContent } from "../projects/network-expansion/content";
+import { projectSlugs as networkProjectSlugs } from "../projects/network-expansion/routes";
 
 export default function HomePage({ locale }: { locale: Locale }) {
   const copy = content[locale];
   const nipProject = nipContent[locale].projectStory;
   const contractProject = contractContent[locale];
-  const projectImages = ["integration", "application", "notices"];
+  const networkProject = networkExpansionContent[locale];
 
   return (
     <main>
@@ -57,11 +60,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
               openLabel: contractProject.openProject,
               image: contractImage.src,
             },
-            ...copy.projectPlaceholders.map(([title, topic], index) => ({
-              title,
-              topic,
-              image: `/projects/${projectImages[index]}.webp`,
-            })),
+            {
+              title: networkProject.cardTitle,
+              topic: networkProject.cardTopic,
+              href: `/${locale}/${networkProjectSlugs[locale].join("/")}`,
+              openLabel: networkProject.openProject,
+              image: networkImage.src,
+            },
           ],
         }}
       />
