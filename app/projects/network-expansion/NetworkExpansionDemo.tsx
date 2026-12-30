@@ -11,7 +11,7 @@ export default function NetworkExpansionDemo({ copy }: { copy: Copy }) {
   const [serviceKey, setServiceKey] = useState("all");
   const [discoveryRegionKey, setDiscoveryRegionKey] = useState("all");
   const [discoveryComplete, setDiscoveryComplete] = useState(false);
-  const [selectedId, setSelectedId] = useState(copy.opportunities[0].id);
+  const [selectedId, setSelectedId] = useState<string>(copy.opportunities[0].id);
   const [stageProgress, setStageProgress] = useState<Record<string, number>>({});
 
   const visibleOpportunities = copy.opportunities.filter((opportunity) =>
