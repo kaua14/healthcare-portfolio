@@ -11,10 +11,11 @@
 - Keep the localized route slugs beside the project content. The Next.js route adapter should validate the locale and slug, then render the project page without holding project copy or presentation details.
 - Keep shared components such as the project carousel generic. Pass each project's title, topic, image, and destination through props instead of adding project-specific branches to shared UI.
 
-## Healthcare product focus
+## Business and product positioning
 
-- Present Kauã as a developer who understands healthcare operations and builds products for the teams behind them. Apply this focus to copy, imagery, project selection, and layout in every phase.
-- Lead with healthcare problems and the people involved. Use the projects Kauã chooses, including healthcare operations, system integration, and workflow automation, to demonstrate product knowledge. Do not make machine learning a featured project unless Kauã explicitly asks for it. Explain technology in the context of those decisions.
+- Present Kauã as a digital product builder who starts by understanding the business model, users, operations, constraints, and workflow before choosing technology.
+- Use Kauã's two years working with healthcare systems as evidence that he can apply this approach in a complex, regulated environment. Healthcare is a strong case-study context, not his only professional identity or industry.
+- Lead each case study with its business problem and the people involved. Show how the model works, where the operational friction sits, Kauã's contribution, and any verified outcome. Use healthcare operations, system integration, and workflow automation as examples when they fit. Do not make machine learning a featured project unless Kauã explicitly asks for it.
 - For each project, show the workflow, the problem, Kauã's contribution, and any verified outcome. Keep unused slots as placeholders. Never invent metrics, clinical experience, or project details.
 - Use fictional data in mockups and keep patient and employer-confidential information private.
 
