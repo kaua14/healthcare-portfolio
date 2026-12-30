@@ -58,6 +58,131 @@
   opacity: 0.65;
 }
 
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(5rem, 13vw, 12rem) 4vw;
+  background: linear-gradient(140deg, transparent 25%, var(--mint-light), transparent 75%);
+}
+
+.projects::before {
+  content: "Healthcare Projects";
+  grid-area: 1 / 1;
+  color: rgb(25 28 27 / 7%);
+  font-size: 14vw;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(92vw, 44rem);
+  padding: clamp(0.65rem, 2vw, 1.5rem);
+  border-radius: clamp(2rem, 5vw, 4rem);
+  background: #f5f5f5;
+}
+
+.header {
+  padding: 1.8rem 7% 1rem;
+  border-radius: clamp(1.5rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse 32% 90% at 86% 10%, var(--mint), transparent),
+    linear-gradient(150deg, var(--mint-light), var(--surface));
+  text-align: center;
+}
+
+.header h2,
+.list h3 {
+  font-size: clamp(1.25rem, 3vw, 2.1rem);
+}
+
+.index {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  font: 400 clamp(0.9rem, 2vw, 1.3rem) var(--font-mono);
+}
+
+.index span {
+  padding: 0.7em;
+  border-radius: 2em;
+}
+
+.index span:first-child {
+  background: var(--surface);
+}
+
+.index span::after {
+  content: "";
+  display: block;
+  width: 0.3em;
+  aspect-ratio: 1;
+  margin: 0.65em auto 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+.index span:first-child::after {
+  opacity: 1;
+}
+
+.list {
+  --gap: clamp(0.6rem, 1.5vw, 1.1rem);
+  display: grid;
+  gap: var(--gap);
+  margin: var(--gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2.5vw, 1.8rem);
+  padding: 5%;
+  background: var(--surface);
+  border-radius: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.thumbnail {
+  flex: none;
+  width: clamp(2.5rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  background: var(--mint-light) url("./hero.webp") 65% 36% / 480% auto;
+  border-radius: 50%;
+}
+
+.list small {
+  display: block;
+  margin-top: 0.4em;
+  color: var(--muted);
+  font-size: clamp(0.65rem, 1.5vw, 1rem);
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  width: clamp(1.8rem, 4vw, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f5f5f5;
+}
+
+.chevron::before {
+  content: "";
+  width: 16%;
+  aspect-ratio: 1;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(-20%) rotate(45deg);
+}
+
 @media (max-aspect-ratio: 1/1) {
   .hero {
     padding: 8svh 6vw;
