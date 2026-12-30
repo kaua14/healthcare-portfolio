@@ -4,7 +4,10 @@
 
 - Build the portfolio with Next.js.
 - Use only simple, easy-to-understand architecture. Avoid unnecessary folders, layers, and abstractions.
-- Write code identifiers, file and folder names, comments, and technical documentation in clear English.
+- Write code identifiers, file and folder names, and technical documentation in clear English. Localize comments inside user-facing code examples to the selected page language.
+- Keep project-specific components, content, styles, assets, and code examples together in `app/projects/<project-slug>`. Keep only the required Next.js route adapter at the localized route path, and let shared portfolio components consume project data through props.
+- Keep the localized route slugs beside the project content. The Next.js route adapter should validate the locale and slug, then render the project page without holding project copy or presentation details.
+- Keep shared components such as the project carousel generic. Pass each project's title, topic, image, and destination through props instead of adding project-specific branches to shared UI.
 
 ## Healthcare product focus
 
@@ -24,6 +27,18 @@
 - Include a scroll cue in the hero. Use gentle scroll-driven parallax and project reveal motion, plus small hover and press feedback. Respect reduced-motion preferences and keep native scrolling usable.
 - Keep the GitHub and LinkedIn links in the header and footer. Provide Portuguese and English versions with a visible language selector. Detect the browser's preferred language on the first visit and remember a manually selected language.
 - Keep layouts responsive, preserve readable contrast, and avoid adding decorative text that does not help the visitor.
+
+## Project page template
+
+- Use `app/projects/<project-slug>` as the home for everything specific to a project: page components, localized copy, page styles, images, code examples, and localized route slugs.
+- Keep project pages on the same visual system as the homepage: warm light surfaces, healthcare green accents, Newsreader headings, IBM Plex Mono labels, generous spacing, rounded panels, restrained glass, and soft shadows.
+- Start a case study with a compact project image and eyebrow, a clear serif title, and a short introduction. Follow with a readable story of the problem, context, and learning or contribution.
+- Use focused visual sections for the workflow, impact, constraints, and evidence. Use cards or a timeline where they make relationships easier to understand. Include financial or regulatory values only when verified, identify their scope and effective date, and link to authoritative sources.
+- When a project has an interactive demo, keep its inputs and output in a clear panel. Let generated text appear progressively when appropriate, provide a way to generate it again, and respect reduced-motion preferences. Keep review or educational notes outside the generated customer-facing text.
+- When showing code, use a collapsible editor-style panel with a dark surface, syntax colors, line numbers, and comments in the selected language. Label the code as illustrative when it is a skeleton; keep names and structure readable and avoid implying that omitted integrations are implemented.
+- Translate all visitor-facing copy and route slugs into Portuguese and English. The language switcher should preserve the current project page and map to that project's slug in the other language.
+- Keep the project page responsive and animate sections gently on entry or scroll. Preserve normal scrolling, keyboard access, readable contrast, and reduced-motion behavior.
+- Use clearly marked example data in the surrounding demo UI. Keep generated response text natural and focused on the recipient; do not call its contact details or case facts fictional inside the response itself.
 
 ## Phases and review
 
