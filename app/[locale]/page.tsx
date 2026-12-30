@@ -3,13 +3,17 @@ import Glass from "../Glass";
 import hero from "../hero.webp";
 import styles from "../page.module.css";
 import { content, type Locale } from "../content";
-
-const images = ["billing", "integration", "workflow", "application", "notices"];
+import ProjectCarousel from "../ProjectCarousel";
+import nipImage from "../projects/nip-response/billing.webp";
+import { nipContent } from "../projects/nip-response/content";
+import { projectSlugs } from "../projects/nip-response/routes";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: requestedLocale } = await params;
   const locale: Locale = requestedLocale === "en" ? "en" : "pt-BR";
   const copy = content[locale];
+  const nipProject = nipContent[locale].projectStory;
+  const projectImages = ["integration", "workflow", "application", "notices"];
 
   return (
     <main>
@@ -32,32 +36,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </svg>
         </a>
       </section>
-      <section id="projects" className={styles.projects} aria-labelledby="projects-title">
-        <div className={styles.panel}>
-          <header className={styles.header}>
-            <h2 id="projects-title">{copy.projects}</h2>
-            <div className={styles.index} aria-hidden="true">
-              {copy.names.map(([title], index) => <span key={title}>0{index + 1}</span>)}
-            </div>
-          </header>
-          <ol className={styles.list}>
-            {copy.names.map(([title, topic], index) => (
-              <Glass as="li" key={title}>
-                <span
-                  className={styles.thumbnail}
-                  style={{ backgroundImage: `url(/projects/${images[index]}.webp)` }}
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3>{title}</h3>
-                  <small>0{index + 1} · {topic}</small>
-                </div>
-                <span className={styles.chevron} aria-hidden="true" />
-              </Glass>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProjectCarousel
+        locale={locale}
+        copy={{
+          heading: copy.carouselHeading,
+          projects: [
+            {
+              title: nipProject.cardTitle,
+              topic: nipProject.cardTopic,
+              href: `/${locale}/${projectSlugs[locale].join("/")}`,
+              openLabel: nipProject.openProject,
+              image: nipImage.src,
+            },
+            ...copy.projectPlaceholders.map(([title, topic], index) => ({
+              title,
+              topic,
+              image: `/projects/${projectImages[index]}.webp`,
+            })),
+          ],
+        }}
+      />
     </main>
   );
 }

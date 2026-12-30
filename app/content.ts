@@ -5,12 +5,13 @@ export const content = {
     projects: "Projetos selecionados",
     viewProjects: "Ver projetos",
     links: "GitHub e LinkedIn",
-    names: [
+    moreProjects: "Meus projetos",
+    carouselHeading: "Meus projetos",
+    projectPlaceholders: [
       ["Detecção de fraudes em contas médicas", "Aprendizado de máquina"],
       ["Integração de sistemas", "Python e n8n"],
       ["Automação de processos", "Power Automate"],
       ["Aplicação full-stack", "Next.js e .NET"],
-      ["Leitura de editais", "Python"],
     ],
   },
   en: {
@@ -19,12 +20,13 @@ export const content = {
     projects: "Selected Projects",
     viewProjects: "View projects",
     links: "GitHub and LinkedIn",
-    names: [
+    moreProjects: "My Projects",
+    carouselHeading: "My Projects",
+    projectPlaceholders: [
       ["Medical Billing Fraud Detection", "Machine Learning"],
       ["System Integration", "Python & n8n"],
       ["Workflow Automation", "Power Automate"],
       ["Full-Stack Application", "Next.js & .NET"],
-      ["Public Procurement Notices", "Python"],
     ],
   },
 } as const;
