@@ -1,0 +1,12 @@
+{
+  "terminal.integrated.profiles.windows": {
+    "Portfolio PowerShell": {
+      "source": "PowerShell",
+      "args": ["-NoExit", "-Command", "Set-Alias -Name npm -Value npm.cmd"],
+      "env": {
+        "PATH": "${env:ProgramFiles}\\nodejs;${env:PATH}"
+      }
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Portfolio PowerShell"
+}
