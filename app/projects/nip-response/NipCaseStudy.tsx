@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Locale } from "../../content";
+import type { Locale } from "../../global/content";
 import type { nipContent } from "./content";
 
 type Story = (typeof nipContent)[Locale]["projectStory"];

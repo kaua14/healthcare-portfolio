@@ -5,14 +5,16 @@
 - Build the portfolio with Next.js.
 - Use only simple, easy-to-understand architecture. Avoid unnecessary folders, layers, and abstractions.
 - Write code identifiers, file and folder names, and technical documentation in clear English. Localize comments inside user-facing code examples to the selected page language.
+- Keep homepage-specific components, content composition, assets, and styles in `app/home`. Keep site-wide shared components, locale copy, and shared styles in `app/global`.
 - Keep project-specific components, content, styles, assets, and code examples together in `app/projects/<project-slug>`. Keep only the required Next.js route adapter at the localized route path, and let shared portfolio components consume project data through props.
+- Keep Next.js entry files such as `app/page.tsx`, `app/layout.tsx`, and localized route files at the paths Next.js requires. Make them thin adapters that import implementation from `home`, `global`, or a project folder. Keep `app/globals.css` as the global stylesheet entry and import shared styles from `app/global`.
 - Keep the localized route slugs beside the project content. The Next.js route adapter should validate the locale and slug, then render the project page without holding project copy or presentation details.
 - Keep shared components such as the project carousel generic. Pass each project's title, topic, image, and destination through props instead of adding project-specific branches to shared UI.
 
 ## Healthcare product focus
 
 - Present Kauã as a developer who understands healthcare operations and builds products for the teams behind them. Apply this focus to copy, imagery, project selection, and layout in every phase.
-- Lead with healthcare problems and the people involved. Use experience in medical billing fraud detection, system integration, and workflow automation to demonstrate product knowledge. Explain technology in the context of those decisions.
+- Lead with healthcare problems and the people involved. Use the projects Kauã chooses, including healthcare operations, system integration, and workflow automation, to demonstrate product knowledge. Do not make machine learning a featured project unless Kauã explicitly asks for it. Explain technology in the context of those decisions.
 - For each project, show the workflow, the problem, Kauã's contribution, and any verified outcome. Keep unused slots as placeholders. Never invent metrics, clinical experience, or project details.
 - Use fictional data in mockups and keep patient and employer-confidential information private.
 

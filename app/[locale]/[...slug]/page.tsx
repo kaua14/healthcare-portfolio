@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import ProjectStoryPage from "../../projects/nip-response/ProjectStoryPage";
-import { projectSlugs } from "../../projects/nip-response/routes";
-import type { Locale } from "../../content";
+import { projectSlugs as nipProjectSlugs } from "../../projects/nip-response/routes";
+import ContractAutomationPage from "../../projects/contract-automation/ContractAutomationPage";
+import { projectSlugs as contractProjectSlugs } from "../../projects/contract-automation/routes";
+import type { Locale } from "../../global/content";
 
 export default async function LocalizedProjectPage({
   params,
@@ -12,11 +14,11 @@ export default async function LocalizedProjectPage({
 
   if (locale !== "en" && locale !== "pt-BR") notFound();
 
-  const expectedSlug = projectSlugs[locale];
-  const isExpectedProject = slug.length === expectedSlug.length
+  const matches = (expectedSlug: string[]) => slug.length === expectedSlug.length
     && slug.every((part, index) => part === expectedSlug[index]);
 
-  if (!isExpectedProject) notFound();
+  if (matches(nipProjectSlugs[locale])) return <ProjectStoryPage locale={locale} />;
+  if (matches(contractProjectSlugs[locale])) return <ContractAutomationPage locale={locale} />;
 
-  return <ProjectStoryPage locale={locale} />;
+  notFound();
 }

@@ -1,5 +1,5 @@
 import NipCaseStudy from "./NipCaseStudy";
-import type { Locale } from "../../content";
+import type { Locale } from "../../global/content";
 import { nipContent } from "./content";
 
 export default function ProjectStoryPage({ locale }: { locale: Locale }) {

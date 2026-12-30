@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import type { Locale } from "./content";
-import styles from "./page.module.css";
+import type { Locale } from "../global/content";
+import styles from "./home.module.css";
 
 type ProjectCard = {
   title: string;
@@ -37,16 +37,20 @@ export default function ProjectCarousel({
   }
 
   return (
-    <section className={styles.moreProjects} aria-labelledby="more-projects-title">
+    <section id="projects" className={styles.moreProjects} aria-labelledby="more-projects-title">
       <div className={styles.moreProjectsInner}>
         <div className={styles.carouselHeading}>
           <h2 id="more-projects-title">{copy.heading}</h2>
           <div className={styles.carouselControls}>
             <button type="button" onClick={() => move(-1)} aria-label={locale === "en" ? "Previous project" : "Projeto anterior"}>
-              <span aria-hidden="true">â†</span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M19 12H5m7 7-7-7 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
-            <button type="button" onClick={() => move(1)} aria-label={locale === "en" ? "Next project" : "PrÃ³ximo projeto"}>
-              <span aria-hidden="true">â†’</span>
+            <button type="button" onClick={() => move(1)} aria-label={locale === "en" ? "Next project" : "Próximo projeto"}>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           </div>
         </div>
@@ -65,7 +69,11 @@ export default function ProjectCarousel({
                 <h3>{project.title}</h3>
                 <span>
                   {project.openLabel ?? (locale === "en" ? "Project details coming soon" : "Detalhes do projeto em breve")}
-                  {project.href && <> <span aria-hidden="true">â†—</span></>}
+                  {project.href && (
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
                 </span>
               </>
             );

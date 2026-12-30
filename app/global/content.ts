@@ -8,7 +8,6 @@ export const content = {
     moreProjects: "Meus projetos",
     carouselHeading: "Meus projetos",
     projectPlaceholders: [
-      ["Detecção de fraudes em contas médicas", "Aprendizado de máquina"],
       ["Integração de sistemas", "Python e n8n"],
       ["Automação de processos", "Power Automate"],
       ["Aplicação full-stack", "Next.js e .NET"],
@@ -23,7 +22,6 @@ export const content = {
     moreProjects: "My Projects",
     carouselHeading: "My Projects",
     projectPlaceholders: [
-      ["Medical Billing Fraud Detection", "Machine Learning"],
       ["System Integration", "Python & n8n"],
       ["Workflow Automation", "Power Automate"],
       ["Full-Stack Application", "Next.js & .NET"],

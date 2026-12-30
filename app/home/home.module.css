@@ -265,11 +265,6 @@
   font: 500 0.78rem/1.5 var(--font-mono);
 }
 
-.carouselCopy > a > span > span {
-  display: inline;
-  margin-left: 0.2rem;
-}
-
 .carouselCopy a:focus-visible {
   outline: 3px solid #356c4c;
   outline-offset: 5px;

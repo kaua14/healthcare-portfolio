@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { content } from "../content";
+import { content } from "../global/content";
 import { cookies, headers } from "next/headers";
-import SiteLayout from "../SiteLayout";
+import SiteLayout from "../global/SiteLayout";
 
 export const dynamicParams = false;
 
