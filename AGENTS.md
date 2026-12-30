@@ -15,10 +15,15 @@
 
 ## Visual design
 
-- Follow the supplied template closely. Preserve its proportions, spacing, colors, and typography. Focus on visuals only for now.
-- Use a full-width photo with a dark, blurred lower edge. Place a white pill with a mint accent above a large, left-aligned serif headline near the bottom left. Fade the first line.
-- Use a warm off-white background with soft mint gradients and oversized, faint serif lettering behind the centered, rounded project panel.
-- Adapt the calendar header into a mint gradient project header. Reserve five stacked white rows for projects, each with a circular thumbnail, serif title, monospace subtitle, and circular chevron.
+- Follow the supplied reference layout closely, including its full-screen hero, left-aligned serif headline, compact pill, generous spacing, rounded project panel, and five stacked project rows.
+- Use the current light theme with warm off-white and neutral surfaces. Use healthcare green as the sole accent family, with restrained mint gradients. Do not reintroduce purple accents unless Kauã requests them.
+- Use a dark green hero with a full-width code image, a soft green lower gradient, and a white serif headline. Fade the first headline line.
+- Style the projects area with a pale green background gradient, faint oversized serif lettering, a centered rounded light panel, a green-gradient header, and five rows with circular code thumbnails, serif titles, monospace subtitles, and circular chevrons.
+- Use Newsreader for serif text and IBM Plex Mono for labels and project subtitles.
+- Use subtle glass effects for the header links, language selector, name badge, and project rows. Keep surfaces light and translucent with restrained green reflections and soft shadows.
+- Include a scroll cue in the hero. Use gentle scroll-driven parallax and project reveal motion, plus small hover and press feedback. Respect reduced-motion preferences and keep native scrolling usable.
+- Keep the GitHub and LinkedIn links in the header and footer. Provide Portuguese and English versions with a visible language selector. Detect the browser's preferred language on the first visit and remember a manually selected language.
+- Keep layouts responsive, preserve readable contrast, and avoid adding decorative text that does not help the visitor.
 
 ## Phases and review
 
