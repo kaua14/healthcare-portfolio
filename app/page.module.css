@@ -1,0 +1,74 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding: 10svh 9vw 13svh;
+  background: #233337;
+  color: var(--surface);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 65% top;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(26px);
+  background:
+    radial-gradient(ellipse at 94% 95%, #bce6d69c, transparent 27%),
+    linear-gradient(105deg, #172b2ed9, #131c2080 60%, transparent);
+  mask-image: linear-gradient(165deg, transparent 32%, black 65%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.3em 1.4em 0.3em 0.3em;
+  margin-bottom: 1.8em;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 100px;
+  font-size: clamp(0.8rem, 1.45vw, 1.25rem);
+}
+
+.badge span {
+  padding: 0.72em 1.65em;
+  background: radial-gradient(circle at 40% 60%, var(--mint), var(--mint-light));
+  border-radius: inherit;
+  font-size: 1.2em;
+}
+
+.hero h1 {
+  font-size: min(7.5vw, 11svh, 8rem);
+  line-height: 1;
+}
+
+.hero h1 span {
+  display: block;
+  opacity: 0.65;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    padding: 8svh 6vw;
+  }
+
+  .hero .photo {
+    height: 78% !important;
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+
+  .hero h1 {
+    font-size: 11vw;
+  }
+}
