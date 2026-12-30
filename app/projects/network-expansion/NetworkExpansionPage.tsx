@@ -54,6 +54,11 @@ export default function NetworkExpansionPage({ locale }: { locale: Locale }) {
           <p className="network-eyebrow">{locale === "en" ? "Business value hypothesis" : "Hipótese de valor para o negócio"}</p>
           <h2>{copy.learningTitle}</h2>
           <p>{copy.learning}</p>
+          {locale === "en" && "sourceLabel" in copy && (
+            <a className="network-source" href={copy.sourceHref} target="_blank" rel="noreferrer">
+              {copy.sourceLabel}
+            </a>
+          )}
         </section>
 
         <NetworkExpansionDemo copy={copy} />

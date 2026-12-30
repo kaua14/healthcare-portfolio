@@ -34,6 +34,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
             {copy.tagline[1]}<br />
             {copy.tagline[2]}
           </h1>
+          <p className={styles.heroIntro}>{copy.heroIntro}</p>
         </div>
         <a href="#projects" className={styles.scrollLink} aria-label={copy.viewProjects}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">

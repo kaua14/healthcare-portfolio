@@ -5,9 +5,9 @@ export const contractContent = {
     cardTitle: "Contratação hospitalar e gestão de contratos",
     cardTopic: "TypeScript · Saúde suplementar",
     openProject: "Ver estudo de caso",
-    eyebrow: "Operações de saúde · TypeScript",
+    eyebrow: "Modelo de negócio em saúde · TypeScript",
     title: "Da negociação com o hospital à rede credenciada",
-    intro: "Para operadoras sem rede hospitalar própria, captar e credenciar hospitais é essencial para oferecer mais opções de atendimento aos beneficiários. Modelei uma automação que transforma os dados da negociação no Monday.com em um contrato de cinco partes, pronto para seguir à assinatura, e acompanha as pendências. Ao diminuir o atrito entre negociar e formalizar, o fluxo pode ajudar a operadora a ampliar sua rede, tornar o plano mais competitivo e fortalecer seu valor percebido no mercado.",
+    intro: "Para uma operadora sem hospitais próprios, formar uma rede de prestadores é uma decisão de negócio: as parcerias ampliam a oferta do plano sem exigir que a operadora mantenha hospitais. Modelei uma automação que transforma os dados da negociação no Monday.com em um contrato de cinco partes, pronto para seguir à assinatura, e acompanha as pendências. Ao diminuir o atrito entre negociar e formalizar, o fluxo pode ajudar a operadora a avançar novas parcerias e fortalecer sua oferta.",
     storySteps: [
       ["01 · A rede faz parte da oferta", "Planos sem hospitais próprios dependem de uma rede contratada para oferecer serviços hospitalares cobertos aos beneficiários. Formalizar novas parcerias é uma etapa importante dessa operação."],
       ["02 · Negociação registrada", "Os termos acordados com o hospital eram captados no item de negociação do Monday.com e usados para preencher as cinco partes do contrato."],
@@ -64,12 +64,12 @@ export const contractContent = {
     note: "Empresas e termos são inventados, e as cinco seções são uma estrutura de demonstração. A minuta não tem validade jurídica; não há conexão real com o Monday.com e nenhum contrato ou e-mail é enviado. Contratar hospitais pode ampliar a oferta, mas não garante cobertura efetiva nem valorização financeira.",
   },
   en: {
-    cardTitle: "Hospital contracting and agreement workflow",
-    cardTopic: "TypeScript · Healthcare operations",
+    cardTitle: "Hospital Contracting for Brazilian Health Plans",
+    cardTopic: "Brazilian private health · TypeScript",
     openProject: "View case study",
-    eyebrow: "Healthcare operations · TypeScript",
+    eyebrow: "Business model in healthcare · TypeScript",
     title: "From hospital negotiation to a contracted network",
-    intro: "For health plans without their own hospital network, recruiting and contracting hospitals is essential to offer members more care options. I modeled an automation that turns Monday.com negotiation details into a five-part agreement, prepares it for signature, and tracks pending signatures. By reducing friction between negotiation and formalization, the workflow can help a plan grow its network, compete more effectively, and strengthen its perceived market value.",
+    intro: "In Brazil, private health plans are regulated by ANS, the National Supplementary Health Agency, and provider networks are linked to each plan product. For an operator without owned hospitals, building a provider network is a business-model decision: partnerships can expand the plan's offer without requiring the operator to run hospitals. I modeled an automation that turns Monday.com negotiation details into a five-part agreement, prepares it for signature, and tracks pending signatures. By reducing friction between negotiation and formalization, the workflow can help the team advance partnerships and strengthen the plan's offer to employers and members.",
     storySteps: [
       ["01 · The network shapes the offer", "Plans without owned hospitals rely on contracted providers to deliver covered hospital services to members. Formalizing new partnerships is a meaningful part of that operation."],
       ["02 · Negotiation captured", "Agreed terms were recorded in a Monday.com negotiation item and used to populate the five parts of the contract."],

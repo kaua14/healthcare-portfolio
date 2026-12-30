@@ -232,6 +232,14 @@
   font-size: clamp(1.6rem, 3vw, 2.35rem);
 }
 
+.network-source {
+  width: fit-content;
+  color: #245b3a;
+  font: 500 0.7rem/1.5 var(--font-mono);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .network-demo {
   display: grid;
   gap: 1rem;
