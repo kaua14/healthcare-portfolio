@@ -1,8 +1,9 @@
 :root {
-  --background: #e9ebe6;
+  color-scheme: light;
+  --background: #f2f4f1;
   --surface: #fff;
-  --ink: #191c1b;
-  --muted: #575f5c;
+  --ink: #202721;
+  --muted: #4e5b52;
   --mint: #88c9ab;
   --mint-light: #dcece4;
   --font-serif: "Newsreader", Georgia, serif;
@@ -62,6 +63,16 @@ small {
   left: 9%;
 }
 
+.site-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.language-switcher a {
+  min-height: 44px;
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -69,16 +80,59 @@ small {
   justify-content: space-between;
   gap: 1rem;
   padding: 2rem 9%;
-  background: var(--mint-light);
+  background: linear-gradient(115deg, #e2eee6, #edf2ee);
   font-size: 1.75rem;
   letter-spacing: -0.04em;
+}
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, #fffffff0, #e5f2e8ed 70%, #d6e8dcf0);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: inset 0 1px 2px white, inset 0 -2px 4px #ffffffaf, 0 6px 20px #183b2512;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .glass a {
+    transition: background-color 220ms, transform 220ms;
+  }
+
+  .glass a:active {
+    transform: scale(0.95);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(110px circle at var(--light, 50% 50%), #ffffffa8, #88c9ab48 55%, transparent);
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+
+  .glass:hover::before {
+    opacity: 1;
+  }
+
+  .glass a:hover:not(:active) {
+    transform: translateY(-2px);
+  }
 }
 
 :is(.site-header, .site-footer) nav {
   display: flex;
   padding: 0.25rem;
   border-radius: 3rem;
-  background: var(--surface);
   font: 400 0.875rem var(--font-mono);
   letter-spacing: normal;
 }
@@ -100,7 +154,11 @@ small {
 }
 
 :is(.site-header, .site-footer) a:is(:hover, :focus-visible) {
-  background: var(--mint-light);
+  background: #ffffffa0;
+}
+
+.glass a:focus-visible {
+  outline: 2px solid var(--mint);
 }
 
 @media (max-width: 40rem) {
@@ -111,6 +169,11 @@ small {
   .site-footer {
     justify-content: center;
     padding-inline: 6%;
+  }
+
+  .site-tools {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   :is(.site-header, .site-footer) a {

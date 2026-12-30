@@ -1,10 +1,12 @@
 .hero {
   position: relative;
+  overflow: clip;
+  view-timeline-name: --hero;
   display: flex;
   align-items: flex-end;
   min-height: 100svh;
   padding: 10svh 9vw 13svh;
-  background: #233337;
+  background: #203d36;
   color: var(--surface);
 }
 
@@ -19,8 +21,9 @@
   inset: 0;
   backdrop-filter: blur(26px);
   background:
-    radial-gradient(ellipse at 94% 95%, #bce6d69c, transparent 27%),
-    linear-gradient(105deg, #172b2ed9, #131c2080 60%, transparent);
+    radial-gradient(ellipse at 96% 86%, #88c9ab99, transparent 45%),
+    radial-gradient(ellipse at 60% 100%, #88c9ab8c, transparent 40%),
+    linear-gradient(105deg, #15352fd9, #173b35b0 65%, transparent);
   mask-image: linear-gradient(205deg, transparent 40%, black 70%);
 }
 
@@ -35,15 +38,15 @@
   gap: 1em;
   padding: 0.3em 1.4em 0.3em 0.3em;
   margin-bottom: 1.8em;
-  background: var(--surface);
   color: var(--ink);
   border-radius: 100px;
   font-size: clamp(0.8rem, 1.45vw, 1.25rem);
 }
 
 .badge span {
+  color: #14231f;
   padding: 0.72em 1.65em;
-  background: radial-gradient(circle at 40% 60%, var(--mint), var(--mint-light));
+  background: linear-gradient(135deg, #88c9ab, #dcece4);
   border-radius: inherit;
   font-size: 1.2em;
 }
@@ -64,13 +67,13 @@
   place-items: center;
   overflow: hidden;
   padding: clamp(5rem, 13vw, 12rem) 4vw;
-  background: linear-gradient(140deg, transparent 25%, var(--mint-light), transparent 75%);
+  background: linear-gradient(140deg, #e2eee6, var(--background) 55%, #e4eee7);
 }
 
 .projects::before {
-  content: "Healthcare Projects";
+  content: "Projetos de Saúde";
   grid-area: 1 / 1;
-  color: rgb(25 28 27 / 7%);
+  color: rgb(31 42 34 / 9%);
   font-size: 14vw;
   letter-spacing: -0.06em;
   white-space: nowrap;
@@ -82,15 +85,18 @@
   width: min(100%, 44rem);
   padding: clamp(0.65rem, 2vw, 1.5rem);
   border-radius: clamp(2rem, 5vw, 4rem);
-  background: #f5f5f5;
+  background: linear-gradient(140deg, #fff, #f5f7f3, #edf3ee);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 3px white, 0 24px 64px #1d31231a;
 }
 
 .header {
   padding: 1.8rem 7% 1rem;
   border-radius: clamp(1.5rem, 4vw, 3rem);
   background:
-    radial-gradient(ellipse 32% 90% at 86% 10%, var(--mint), transparent),
-    linear-gradient(150deg, var(--mint-light), var(--surface));
+    radial-gradient(ellipse 50% 110% at 90% 0%, #a9d5bb, transparent),
+    linear-gradient(150deg, #d9ebe0, #fff);
+  color: #202721;
   text-align: center;
 }
 
@@ -112,7 +118,7 @@
 }
 
 .index span:first-child {
-  background: var(--surface);
+  background: #fff;
 }
 
 .index span::after {
@@ -144,7 +150,6 @@
   align-items: center;
   gap: clamp(0.65rem, 2.5vw, 1.8rem);
   padding: 5%;
-  background: var(--surface);
   border-radius: clamp(1.25rem, 3vw, 2.4rem);
 }
 
@@ -172,7 +177,7 @@
   width: clamp(1.8rem, 4vw, 3.25rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #f5f5f5;
+  background: #ebece9;
 }
 
 .chevron::before {
@@ -184,6 +189,86 @@
   transform: translateX(-20%) rotate(45deg);
 }
 
+.scrollLink {
+  position: absolute;
+  z-index: 1;
+  right: 6vw;
+  bottom: 3svh;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: white;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #203d3670;
+  backdrop-filter: blur(12px);
+}
+
+.scrollLink:is(:hover, :focus-visible) {
+  background: var(--mint-light);
+  color: #14231f;
+}
+
+@keyframes nudge {
+  50% { translate: 0 5px; }
+}
+
+@keyframes parallax {
+  to { translate: 0 18svh; }
+}
+
+@keyframes lift {
+  from { transform: translateY(3rem) scale(0.96); }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrollLink svg {
+    animation: nudge 1.4s ease-in-out 3;
+  }
+
+  .content {
+    animation: reveal 650ms ease-out;
+  }
+
+  @supports (animation-timeline: view()) {
+    .photo {
+      animation: parallax linear both;
+      animation-timeline: --hero;
+      animation-range: exit;
+    }
+
+    .panel {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .list li {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .list li {
+    transition: transform 320ms ease-out;
+  }
+
+  .list li:hover {
+    transform: translateY(-3px) scale(1.012);
+  }
+}
+
 @media (min-aspect-ratio: 16/9) {
   .hero::after {
     mask-image: linear-gradient(215deg, transparent 48%, black 70%);
@@ -192,7 +277,7 @@
 
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    padding: 8svh 6vw;
+    padding: 8svh 6vw max(8svh, calc(3svh + 3.5rem));
   }
 
   .hero .photo {
