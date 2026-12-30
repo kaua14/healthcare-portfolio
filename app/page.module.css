@@ -152,7 +152,7 @@
   flex: none;
   width: clamp(2.5rem, 6vw, 4.5rem);
   aspect-ratio: 1;
-  background: var(--mint-light) url("./hero.webp") 65% 36% / 480% auto;
+  background-size: cover;
   border-radius: 50%;
 }
 

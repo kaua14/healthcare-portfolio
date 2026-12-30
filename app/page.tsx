@@ -3,11 +3,11 @@ import hero from "./hero.webp";
 import styles from "./page.module.css";
 
 const projects = [
-  { title: "Billing Fraud Detection", topic: "Machine learning" },
-  { title: "System Integration", topic: "Python & n8n" },
-  { title: "Workflow Automation", topic: "Power Automate" },
-  { title: "Full-Stack Application", topic: "Next.js & .NET" },
-  { title: "Procurement Notices", topic: "Python" },
+  { title: "Billing Fraud Detection", topic: "Machine learning", image: "billing" },
+  { title: "System Integration", topic: "Python & n8n", image: "integration" },
+  { title: "Workflow Automation", topic: "Power Automate", image: "workflow" },
+  { title: "Full-Stack Application", topic: "Next.js & .NET", image: "application" },
+  { title: "Procurement Notices", topic: "Python", image: "notices" },
 ];
 
 export default function Home() {
@@ -39,9 +39,13 @@ export default function Home() {
             </div>
           </header>
           <ol className={styles.list}>
-            {projects.map(({ title, topic }, index) => (
+            {projects.map(({ title, topic, image }, index) => (
               <li key={title}>
-                <span className={styles.thumbnail} aria-hidden="true" />
+                <span
+                  className={styles.thumbnail}
+                  style={{ backgroundImage: `url(/projects/${image}.webp)` }}
+                  aria-hidden="true"
+                />
                 <div>
                   <h3>{title}</h3>
                   <small>0{index + 1} · {topic}</small>
